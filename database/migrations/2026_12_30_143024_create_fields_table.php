@@ -1,0 +1,27 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    public function up(): void
+    {
+        // Sân con. Không xóa cứng (restrict) để giữ lịch sử đơn; ngừng hoạt động bằng is_active
+        Schema::create('fields', function (Blueprint $table) {
+            $table->id();
+            $table->foreignId('venue_id')->constrained()->restrictOnDelete();
+            $table->foreignId('sport_type_id')->constrained()->restrictOnDelete();
+            $table->string('name');
+            $table->unsignedInteger('price_per_hour');
+            $table->boolean('is_active')->default(true);
+            $table->timestamps();
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('fields');
+    }
+};
